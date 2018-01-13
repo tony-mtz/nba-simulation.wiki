@@ -36,3 +36,52 @@ throws made. The reasoning behind this decision is that any given team can score
 of points that is limited by the number of field goals attempted for any particular game.
 Furthermore, field goal attempts are limited by the number of possessions a team has per
 game, which are increased with offensive rebounds and decreased with turnovers.
+
+# Probability Distributions
+Each team is composed of an official roster containing roughly 16 players.  The roster may fluctuate due to player injuries and may also include players in the G League .  For example, the Warriors current roster contains the following players:
+
+Players | Players
+-------|--------------------
+Patrick McCaw |	David West
+JaVale McGee  |	Quinn Cook
+Jordan Bell |	Kevon Looney
+Nick Young |	Klay Thompson
+Andre Iguodala |	Damian Jones
+Chris Boucher |	Omri Casspi
+Zaza Pachulia |	Draymond Green
+Stephen Curry |	Shaun Livingston
+Kevin Durant |	
+
+Each player has a record of every shot taken for the current season.  
+
+SHOT |	PLAYER_NAME |	EVENT_TYPE |	SHOT_TYPE |	SHOT_ZONE_AREA |	SHOT_ZONE_RANGE 
+-----|--------------|--------------|--------------|--------------------|------------------------
+0 |	Kevin Durant |	Missed Shot |	3PT Field Goal |	Right Side Center(RC) |	24+ ft.
+1 |	Kevin Durant |	Missed Shot |	2PT Field Goal |	Center(C) |	8-16 ft.
+2 |	Kevin Durant |	Made Shot |	2PT Field Goal | Right Side(R) |	8-16 ft.
+3 |	Kevin Durant |	Missed Shot |	2PT Field Goal |	Right Side(R) |	8-16 ft.
+4 |	Kevin Durant |	Made Shot |	3PT Field Goal |	Right Side Center(RC) |	24+ ft.
+N |	…….. |	…….. |	……..	 |……..|	……...
+
+Using the shooting records and rosters we will calculate each team’s and player’s shooting distributions.  
+To select which shooter will shoot the ball for any given possession, each player’s total shots are divided by the total shots taken by the entire roster for the current season.
+
+Each player will have a shooting distribution that accounts for all shots taken by that player for the 2017-2018 season.  All shots will be grouped into 15 zones.  These zones will be used to calculate the player’s shooting distribution and accuracy from different locations on the court.  When selecting the shot a player will take, first sample from the player’s percent of total shots, then assigned the probability of making the shot with its respective accuracy. 
+
+Distance |	Location|	Percent of Total Shots|	Accuracy
+---------|--------------|-----------------------------|----------
+Less Than 8 ft.|	Center|	20.2%|	60.8%
+8-16 ft.|	Center|	6.3%|	52.3%
+8-16 ft.|	Left Side|	3.1%|	44.2%
+8-16 ft.|	Right Side|	4.5%|	37.0%
+16-24 ft.|	Center	|3.4%	|36.1%
+16-24 ft.|	Left Side Center|	3.7%|	41.1%
+16-24 ft.|	Left Side|	3.1%	|63.6%
+16-24 ft.|	Right Side Center|	5.7%	|41.7%
+16-24 ft.|	Right Side|	2.8%|	53.8%
+24+ ft.|	Center	|5.8%|	33.8%
+24+ ft.	|Left Side Center|	10.6%|	40.4%
+24+ ft.	|Left Side|	4.9%|	48.5%
+24+ ft.	|Right Side Center|	17.5%|	43.2%
+24+ ft.	|Right Side|	8.1%	|40.2%
+Back Court|	Back Court	|0.0%	|0.0%
