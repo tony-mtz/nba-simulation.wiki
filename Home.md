@@ -28,6 +28,7 @@ field goal attempts per 100 possessions.
 Each record obtained is saved in comma-separated values (csv) files and stored to the local hard
 drive.
 
+
 # Data Selection
 While there is a vast amount of information being tracked for each game in the NBA, only a few
 factors where used for our simulations: 100 possessions per team, player shot selection, player
@@ -36,6 +37,7 @@ throws made. The reasoning behind this decision is that any given team can score
 of points that is limited by the number of field goals attempted for any particular game.
 Furthermore, field goal attempts are limited by the number of possessions a team has per
 game, which are increased with offensive rebounds and decreased with turnovers.
+
 
 # Probability Distributions
 Each team is composed of an official roster containing roughly 16 players.  The roster may fluctuate due to player injuries and may also include players in the G League .  For example, the Warriors current roster contains the following players:
@@ -52,7 +54,9 @@ Zaza Pachulia |	Draymond Green
 Stephen Curry |	Shaun Livingston
 Kevin Durant |	
 
+
 Each player has a record of every shot taken for the current season.  
+
 
 SHOT |	PLAYER_NAME |	EVENT_TYPE |	SHOT_TYPE |	SHOT_ZONE_AREA |	SHOT_ZONE_RANGE 
 -----|--------------|--------------|--------------|--------------------|------------------------
@@ -63,10 +67,12 @@ SHOT |	PLAYER_NAME |	EVENT_TYPE |	SHOT_TYPE |	SHOT_ZONE_AREA |	SHOT_ZONE_RANGE
 4 |	Kevin Durant |	Made Shot |	3PT Field Goal |	Right Side Center(RC) |	24+ ft.
 N |	…….. |	…….. |	……..	 |……..|	……...
 
+
 Using the shooting records and rosters we will calculate each team’s and player’s shooting distributions.  
 To select which shooter will shoot the ball for any given possession, each player’s total shots are divided by the total shots taken by the entire roster for the current season.
 
 Each player will have a shooting distribution that accounts for all shots taken by that player for the 2017-2018 season.  All shots will be grouped into 15 zones.  These zones will be used to calculate the player’s shooting distribution and accuracy from different locations on the court.  When selecting the shot a player will take, first sample from the player’s percent of total shots, then assigned the probability of making the shot with its respective accuracy. 
+
 
 Distance |	Location|	Percent of Total Shots|	Accuracy
 ---------|--------------|-----------------------------|----------
@@ -85,3 +91,38 @@ Less Than 8 ft.|	Center|	20.2%|	60.8%
 24+ ft.	|Right Side Center|	17.5%|	43.2%
 24+ ft.	|Right Side|	8.1%	|40.2%
 Back Court|	Back Court	|0.0%	|0.0%
+
+
+The following is the list of other statistics that will be used that are gathered precomputed by the NBA.
+
+
+Offensive Rebounding|	Offensive rebounds per 100 possessions
+--------------------|--------------------------------------------
+Offensive Blocked Shots	|Shots blocked will attempting a shot per 100 possessions.
+Turnovers|	Turnovers per 100 possessions
+Free throw|	Free throws per 100 possessions
+
+
+# Events
+The following are all the possible events used in the simulation:
+
+* ****Possession****:  A team has taken possession of the ball.
+* ****Pick a Shooter****:  A player is selected to take a shot.
+* ****Shot****:  A player shoots the ball.
+* ****Turnover****:  Possession is passed to the other team.
+* ****Block shot****:  A shot is blocked.
+* ****Offensive Rebound****:  A team adds a possession after a missed shot. 
+
+
+# System Initialization
+1.	Each team loads its roster.
+2.	Player statistics are calcualted and assigned.
+3.	Team statistics are loaded.
+4.	Set possesion count for each team at 100.
+5.	Begin simulation.
+
+
+# Flow of Events
+The simulation will start with Team A possessing the ball.  Next, Team A will have a chance to commit a turnover by sampling from their turnover rate per 100 possessions.  If the ball is not turned over, then a player is selected to shot the ball.  Next, we check whether the shot is going to be blocked by sampling from the teams shots blocked rate per 100 possessions.  If the shot is not blocked, then the shot is taken.  If the shot is blocked, then both teams have a 50% chance of recovering the ball.  The player’s shot location and shooting percentages will be used to determine if the shot goes in.  If the shot goes in, then possession is passed to Team B.  If the shot misses, then we check if Team A recovers an offensive rebound using the per 100 possessions rate.  If Team A does not recover the offensive rebound, then Team B is assumed to recover the defensive rebound.  This process is repeated until all possessions are completed.
+
+
