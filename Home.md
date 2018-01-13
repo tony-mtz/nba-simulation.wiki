@@ -95,9 +95,9 @@ Back Court|	Back Court	|0.0%	|0.0%
 
 The following is the list of other statistics that will be used that are gathered precomputed by the NBA.
 
-
-Offensive Rebounding|	Offensive rebounds per 100 possessions
+Statistic | Purpose
 --------------------|--------------------------------------------
+Offensive Rebounding|	Offensive rebounds per 100 possessions
 Offensive Blocked Shots	|Shots blocked will attempting a shot per 100 possessions.
 Turnovers|	Turnovers per 100 possessions
 Free throw|	Free throws per 100 possessions
